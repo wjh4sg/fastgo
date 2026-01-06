@@ -1,7 +1,7 @@
 package apiserver
 
 import (
-    "fmt"
+    "log/slog"
 
     genericoptions "github.com/onexstack/fastgo/pkg/options"
 )
@@ -24,11 +24,7 @@ func (cfg *Config) NewServer() (*Server, error) {
 
 // Run 运行应用.
 func (s *Server) Run() error {
-    // 补充空值校验，避免panic
-    if s == nil || s.cfg == nil || s.cfg.MySQLOptions == nil {
-        return fmt.Errorf("invalid server config: mysql options is nil")
-    }
-    fmt.Printf("Read MySQL host from config: %s\n", s.cfg.MySQLOptions.Addr)
+    slog.Info("Read MySQL host from config", "mysql.addr", s.cfg.MySQLOptions.Addr)
 
     select {} // 调用 select 语句，阻塞防止进程退出
 }
