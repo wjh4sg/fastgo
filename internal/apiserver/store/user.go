@@ -1,21 +1,26 @@
 package store
 
-import(
+import (
 	"context"
-	"github.com/onexstack/fastgo/internal/apiserver/model"
-	"github.com/onexstack/fastgo/internal/pkg/rid"
+	"errors"
+	"log/slog"
+
+	"github.com/onexstack/onexstack/pkg/store/where"
 	"gorm.io/gorm"
+
+	"github.com/onexstack/fastgo/internal/apiserver/model"
+	"github.com/onexstack/fastgo/internal/pkg/errorsx"
 )
 
 // UserStore 定义了 user 模块在 store 层所实现的方法.
 type UserStore interface {
-    Create(ctx context.Context, obj *model.UserM) error
-    Update(ctx context.Context, obj *model.UserM) error
-    Delete(ctx context.Context, opts *where.Options) error
-    Get(ctx context.Context, opts *where.Options) (*model.UserM, error)
-    List(ctx context.Context, opts *where.Options) (int64, []*model.UserM, error)
+	Create(ctx context.Context, obj *model.User) error
+	Update(ctx context.Context, obj *model.User) error
+	Delete(ctx context.Context, opts *where.Options) error
+	Get(ctx context.Context, opts *where.Options) (*model.User, error)
+	List(ctx context.Context, opts *where.Options) (int64, []*model.User, error)
 
-    UserExpansion
+	UserExpansion
 }
 
 // UserExpansion 定义了用户操作的附加方法.
@@ -23,7 +28,7 @@ type UserExpansion interface{}
 
 // userStore 是 UserStore 接口的实现.
 type userStore struct {
-    store *datastore
+	store *datastore
 }
 
 // 确保 userStore 实现了 UserStore 接口.
@@ -31,7 +36,7 @@ var _ UserStore = (*userStore)(nil)
 
 // newUserStore 创建 userStore 的实例.
 func newUserStore(store *datastore) *userStore {
-    return &userStore{store}
+	return &userStore{store}
 }
 
 // Create 插入一条用户记录.
