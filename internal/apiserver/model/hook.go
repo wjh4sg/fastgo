@@ -4,8 +4,7 @@ import (
     "gorm.io/gorm"
 
     "github.com/onexstack/fastgo/internal/pkg/rid"
-
-    "github.com/onexstack/onexstack/pkg/auth"
+	"github.com/onexstack/fastgo/pkg/auth"
 )
 
 // AfterCreate 在创建数据库记录之后生成 postID.
